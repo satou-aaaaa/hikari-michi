@@ -344,6 +344,12 @@ try {
     await pq.goto(url); await pq.click("#go-d");
     check("前の記録があり書き込みだけ失敗しても、今日の1問目が始まる", (await pq.textContent("header")).includes("1/3"));
     await pq.close(); }
+  { // 上級は今日の分を終える前でも始められる（好きなだけ遊べる。2026-11-06 の決め）。1日1回は今日の分と同じ（2026-12-22 まで、上級のボタンは今日の分を終えるまで出なかった）
+    const ph = await newPage();
+    await ph.evaluate(() => { const k = Object.keys(localStorage)[0]; const s = JSON.parse(localStorage.getItem(k) || "{}"); s.tut = true; localStorage.setItem(k, JSON.stringify(s)); });
+    await ph.reload(); await ph.waitForTimeout(200);
+    check("今日の分をまだ解いていなくても、ホームに上級のボタンがあり、押すと上級が始まる", (await ph.locator("#go-d").count()) === 1 && (await ph.locator("#go-h").count()) === 1 && await (async () => { await ph.click("#go-h"); return (await ph.evaluate(() => window.__hk.mode())) === "h" && (await ph.locator("#board rect.hit").count()) === 48; })());
+    await ph.close(); }
   { const pc = await newPage();
     await pc.evaluate((k) => { const g = window.__hk, d = g.todayKey(); localStorage.setItem(k, JSON.stringify({ v: 1, tut: true, days: {}, hdays: {}, cnt: {}, perf: {}, total: 0, kofi: {}, runs: { d: { mode: "d", date: d, list: g.dailyList(d), res: [0, 1, 2].map(() => ({ m: 0, h: 0 })), id: "a" } } })); }, KEY);
     await pc.reload();
