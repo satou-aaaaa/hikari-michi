@@ -1458,7 +1458,7 @@ function home() {
     <p class="lead">鏡を置いて光を曲げ、宝石を全部通して出口へ。<br>いちばん少ない鏡で届けられる？<br>だれでも同じ1日3問。</p>
     ${done ? `<div class="share">今日の結果　${done.r.map(sq).join("")}</div>` : ""}
     <button class="main" id="go-d">${done ? "今日の結果を見る" : rd ? `続きから（${rd.res.length + 1}問目）` : `今日の3問を解く <small>#${dayNo(k)}</small>`}</button>
-    ${done ? `<button class="main alt" id="go-h">${hdone ? "上級の結果を見る" : rh ? "上級の続きから" : "上級：6×8の部屋を2つ（ヒントなし）"}</button>` : ""}
+    <button class="main alt" id="go-h">${hdone ? "上級の結果を見る" : rh ? "上級の続きから" : "上級：6×8の部屋を2つ（ヒントなし）"}</button>
     <div class="row"><button class="sub" id="go-p">練習（何度でも）</button><button class="sub" id="go-dex">部屋帳 ${s.total}室</button></div>
     <button class="sub" id="go-ach">実績 ${achDone(s).length}/${achList(s).length}</button>
     <div class="stats"><div><b>${streak(s.days)}</b><small>連続の日</small></div><div><b>${Object.keys(s.days).length}</b><small>遊んだ日</small></div><div><b>${s.total}</b><small>通した部屋</small></div></div>
